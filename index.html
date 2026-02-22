@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNOVIATOR · MEDIUM ARENA · SIGNAL INTERFERENCE</title>
+  <style>/* same base styles as SUMMERVIATOR, adapted */ * { margin:0; padding:0; box-sizing:border-box; } body { background:radial-gradient(circle at 30% 20%, #0b0d1e, #020514); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:'Segoe UI','Orbitron',system-ui,sans-serif; padding:20px; } .game-area { max-width:1200px; width:100%; background:rgba(8,15,26,0.8); backdrop-filter:blur(10px); border:3px solid #0ff; border-radius:70px; padding:30px 25px; box-shadow:0 0 40px #0ff, inset 0 0 20px #00b8b8; } h1 { text-align:center; font-size:3.5rem; font-weight:800; letter-spacing:6px; color:white; text-shadow:0 0 10px cyan,0 0 30px blue,0 0 60px darkblue; margin-bottom:5px; } .badge { text-align:center; font-size:1.5rem; color:#ffdb9d; text-shadow:0 0 8px orange; margin-bottom:15px; display:flex; justify-content:center; gap:30px; flex-wrap:wrap; } .unpredictable-tag { background:linear-gradient(45deg,#ff00aa,#ffaa00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:bold; font-size:1.8rem; text-shadow:0 0 15px magenta; margin-bottom:10px; } .escrow { background:#0a1424; border-radius:50px; padding:12px 30px; display:inline-block; margin:0 auto 25px; border:2px solid gold; box-shadow:0 0 25px gold; font-weight:bold; color:#ffd966; font-size:1.4rem; } .pool-info { background:#1e2a3a; border-radius:40px; padding:12px 30px; margin:10px auto 25px; border:2px solid cyan; box-shadow:0 0 15px cyan; font-size:1.6rem; color:#aaffee; display:flex; justify-content:center; gap:40px; flex-wrap:wrap; } .players-container { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin:30px 0; } .player { flex:1 1 350px; background:#0e1a2b; border-radius:60px; padding:30px 20px; border:3px solid; transition:0.3s; text-align:center; } .player.blue { border-color:#00a6ff; box-shadow:0 0 40px #00a6ff, inset 0 0 15px #0044ff; } .player.red { border-color:#ff5f5f; box-shadow:0 0 40px #ff5f5f, inset 0 0 15px #b30000; } .player-name { font-size:2.8rem; font-weight:700; margin-bottom:20px; } .signal-canvas { width:100%; height:100px; background:#111c2b; border-radius:30px; margin:20px 0; border:2px solid cyan; } .capture-btn { background:transparent; border:3px solid; border-radius:60px; padding:16px 40px; font-size:2rem; font-weight:bold; color:white; cursor:pointer; margin:10px 0 5px; transition:0.2s; width:auto; min-width:180px; } .capture-btn.blue { border-color:cyan; box-shadow:0 0 15px cyan; } .capture-btn.red { border-color:#f66; box-shadow:0 0 15px #f66; } .capture-btn:disabled { opacity:0.3; cursor:not-allowed; } .status-row { display:flex; justify-content:center; gap:40px; margin:30px 0 20px; flex-wrap:wrap; } .timer-box { background:#0f1a24; border-radius:40px; padding:15px 35px; border:2px solid #ffbb33; box-shadow:0 0 25px #ffbb33; } .timer { font-size:4rem; font-family:monospace; color:#ffd966; } .seed { font-size:1.5rem; background:#1c2a3c; padding:10px 25px; border-radius:40px; border:1px solid gray; } .melting-point { font-size:2.2rem; background:#2a1e2e; padding:10px 30px; border-radius:60px; border:2px solid #ff9900; box-shadow:0 0 20px #ff9900; color:#ffc107; } .result { background:#051520; border-radius:70px; padding:25px; margin:30px 0 20px; border:3px solid #fff700; box-shadow:0 0 40px #fff700; font-size:2.5rem; text-align:center; color:white; } .public-verdict { background:#0c1a2a; border-radius:40px; padding:15px; margin:15px auto 20px; border:2px solid #ff66aa; box-shadow:0 0 25px #ff66aa; font-size:1.8rem; color:#ffb3ff; text-align:center; } .new-round-btn { background:#22ff88; border:none; color:black; font-size:2.5rem; font-weight:bold; padding:20px 50px; border-radius:70px; cursor:pointer; box-shadow:0 0 40px #22ff88; transition:0.2s; margin-top:10px; } .new-round-btn:hover { background:#66ffaa; } .footer { display:flex; justify-content:center; } .capture-status { font-size:1.3rem; color:#aaa; margin-top:8px; }</style>
+</head>
+<body>
+<div class="game-area">
+  <h1>📡 TECHNOVIATOR</h1>
+  <div class="badge"><span>🟡 MEDIUM · COMPETITIVE ARENA</span><span>500 vs 500</span><span>⏱️ 20 SEC</span></div>
+  <div class="unpredictable-tag">⚡ SIGNAL INTERFERENCE · TRUST YOUR EYES ⚡</div>
+  <div style="text-align:center;"><span class="escrow">🔒 ESCROW LOCKED · HIDDEN OPTIMAL WINDOW</span></div>
+  <div class="pool-info"><span>💰 TOTAL POOL: 1000</span><span>⚖️ COMMISSION: 10%</span><span>🏆 WINNER TAKES: 900</span></div>
+  <div class="players-container">
+    <div class="player blue"><div class="player-name" style="color:#6af;">🔵 BLUE</div><canvas id="blueCanvas" class="signal-canvas" width="400" height="100"></canvas><button class="capture-btn blue" id="captureBlueBtn">📡 CAPTURE</button><div class="capture-status" id="blueStatus">⏳ not captured</div></div>
+    <div class="player red"><div class="player-name" style="color:#f77;">🔴 RED</div><canvas id="redCanvas" class="signal-canvas" width="400" height="100"></canvas><button class="capture-btn red" id="captureRedBtn">📡 CAPTURE</button><div class="capture-status" id="redStatus">⏳ not captured</div></div>
+  </div>
+  <div class="status-row"><div class="timer-box"><span class="timer" id="timerLabel">20.0s</span></div><div class="seed" id="seedDisplay">🌱 SEED: ???</div><div class="melting-point" id="optimalDisplay">🎯 OPTIMAL: ???</div></div>
+  <div class="result" id="resultDisplay">⚔️ BATTLE IN PROGRESS</div>
+  <div class="public-verdict" id="publicVerdict">👁️ PUBLIC VERDICT: awaiting outcome</div>
+  <div class="footer"><button class="new-round-btn" id="newRoundBtn">🔄 NEW ROUND</button></div>
+</div>
+<script>
+(function() {
+  const blueCanvas=document.getElementById('blueCanvas'), redCanvas=document.getElementById('redCanvas'), ctxB=blueCanvas.getContext('2d'), ctxR=redCanvas.getContext('2d');
+  const captureBlue=document.getElementById('captureBlueBtn'), captureRed=document.getElementById('captureRedBtn');
+  const blueStatus=document.getElementById('blueStatus'), redStatus=document.getElementById('redStatus');
+  const timerLabel=document.getElementById('timerLabel'), seedDisplay=document.getElementById('seedDisplay'), optimalDisplay=document.getElementById('optimalDisplay');
+  const resultDisplay=document.getElementById('resultDisplay'), publicVerdict=document.getElementById('publicVerdict'), newRoundBtn=document.getElementById('newRoundBtn');
+
+  let gameActive=false, timeLeft=20.0, timerInterval=null, drawInterval=null;
+  let blueCaptured=false, redCaptured=false, blueCaptureTime=null, redCaptureTime=null;
+  let optimalTimestamp=0, seed=0, noiseSeed1=0, noiseSeed2=0;
+  const TOTAL_POOL=1000, WINNER_PRIZE=900;
+
+  function drawSignal(ctx, noise, time) {
+    ctx.clearRect(0,0,400,100);
+    ctx.beginPath();
+    ctx.strokeStyle='#0ff';
+    ctx.lineWidth=2;
+    for(let x=0; x<400; x+=2) {
+      let t = (x/400 + time/20) % 1;
+      let signal = Math.sin(t*20) * 20 + 50;
+      signal += Math.sin(t*30 + noise)*10;
+      if(x===0) ctx.moveTo(x, signal);
+      else ctx.lineTo(x, signal);
+    }
+    ctx.stroke();
+  }
+
+  function updateCanvases() {
+    let now = performance.now() / 1000;
+    drawSignal(ctxB, noiseSeed1, now);
+    drawSignal(ctxR, noiseSeed2, now);
+  }
+
+  function generateHidden() {
+    seed = Math.floor(Math.random()*1000000);
+    noiseSeed1 = Math.random()*10;
+    noiseSeed2 = Math.random()*10;
+    optimalTimestamp = performance.now()/1000 + 2 + Math.random()*16; // within round
+  }
+
+  function endGame() {
+    if(!gameActive) return;
+    gameActive=false;
+    clearInterval(timerInterval); clearInterval(drawInterval);
+    captureBlue.disabled=true; captureRed.disabled=true;
+    let bDiff = blueCaptured ? Math.abs(blueCaptureTime - optimalTimestamp) : 999;
+    let rDiff = redCaptured ? Math.abs(redCaptureTime - optimalTimestamp) : 999;
+    let winner = '🔴 RED';
+    if(bDiff < rDiff) winner = '🔵 BLUE';
+    else if(Math.abs(bDiff-rDiff)<1e-6) winner = seed%2===0?'🔵 BLUE':'🔴 RED';
+    resultDisplay.innerHTML = `🏆 ${winner} WINS · +${WINNER_PRIZE}💰`;
+    optimalDisplay.innerHTML = `🎯 OPTIMAL: ${optimalTimestamp.toFixed(4)}s (round time)`;
+    publicVerdict.innerHTML = `👁️ VERDICT: ${winner} captured closer to hidden signal window.`;
+  }
+
+  function tickTimer() {
+    if(!gameActive) return;
+    timeLeft-=0.1;
+    if(timeLeft<=0.0) { timeLeft=0.0; timerLabel.textContent='0.0s'; endGame(); }
+    else timerLabel.textContent=timeLeft.toFixed(1)+'s';
+  }
+
+  function newRound() {
+    clearInterval(timerInterval); clearInterval(drawInterval);
+    gameActive=true; timeLeft=20.0; blueCaptured=false; redCaptured=false;
+    blueCaptureTime=null; redCaptureTime=null;
+    generateHidden();
+    seedDisplay.textContent=`🌱 SEED: ${seed}`;
+    optimalDisplay.innerHTML='🎯 OPTIMAL: ???';
+    resultDisplay.innerHTML='⚔️ BATTLE IN PROGRESS';
+    publicVerdict.innerHTML='👁️ PUBLIC VERDICT: awaiting outcome';
+    timerLabel.textContent='20.0s';
+    blueStatus.textContent='⏳ not captured'; redStatus.textContent='⏳ not captured';
+    captureBlue.disabled=false; captureRed.disabled=false;
+    captureBlue.classList.remove('used'); captureRed.classList.remove('used');
+    timerInterval=setInterval(tickTimer,100);
+    drawInterval=setInterval(updateCanvases,50);
+  }
+
+  captureBlue.addEventListener('click',()=>{
+    if(!gameActive||blueCaptured) return;
+    blueCaptured=true; blueCaptureTime=performance.now()/1000;
+    blueStatus.textContent='✅ captured'; captureBlue.disabled=true;
+  });
+  captureRed.addEventListener('click',()=>{
+    if(!gameActive||redCaptured) return;
+    redCaptured=true; redCaptureTime=performance.now()/1000;
+    redStatus.textContent='✅ captured'; captureRed.disabled=true;
+  });
+  newRoundBtn.addEventListener('click',newRound);
+  newRound();
+})();
+</script>
+</body>
+</html>
